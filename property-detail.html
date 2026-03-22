@@ -1,0 +1,602 @@
+<!-- property-detail.html - Individual Property Details Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | Hillbricks Properties</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Additional styles for property detail page */
+    .property-detail-container {
+      padding: 4rem 0;
+    }
+    .property-gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .gallery-main {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 500px;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .gallery-thumbnails img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gallery-thumbnails img:hover {
+      opacity: 0.8;
+      transform: scale(0.98);
+    }
+    .property-info-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+    .property-details-section h1 {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .property-price-large {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 1rem 0;
+    }
+    .property-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .meta-item i {
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .meta-item span {
+      font-weight: 500;
+      color: var(--gray-text);
+    }
+    .property-description {
+      margin: 1.5rem 0;
+      line-height: 1.8;
+      color: var(--gray-text);
+    }
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+      list-style: none;
+    }
+    .features-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+    }
+    .features-list li i {
+      color: var(--gold);
+    }
+    .enquiry-sidebar {
+      background: var(--light-bg);
+      border-radius: 24px;
+      padding: 2rem;
+      position: sticky;
+      top: 100px;
+    }
+    .enquiry-sidebar h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--navy);
+    }
+    .enquiry-form input,
+    .enquiry-form select,
+    .enquiry-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .agent-card {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .agent-avatar {
+      width: 60px;
+      height: 60px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+    }
+    .similar-properties {
+      background: var(--light-bg);
+      padding: 4rem 0;
+      margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+      .property-gallery {
+        grid-template-columns: 1fr;
+      }
+      .property-info-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-main {
+        height: 300px;
+      }
+      .gallery-thumbnails img {
+        height: 120px;
+      }
+      .features-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo"><a href="index.html">Hillbricks<span> Properties</span></a></div>
+        <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><span class="contact-phone"><i class="fas fa-phone-alt"></i> (+234) 814-258-9940</span></li>
+          <li><a href="contact.html" class="btn-primary" style="padding: 8px 20px;">Enquire Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="property-detail-container">
+      <div class="container">
+        <div id="propertyContent">
+          <!-- Dynamic content loaded via JavaScript -->
+          <div style="text-align: center; padding: 4rem;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--gold);"></i>
+            <p>Loading property details...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="similar-properties" id="similarSection" style="display: none;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Similar Properties You May Like</h2>
+        </div>
+        <div class="property-grid" id="similarGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Hillbricks Properties</h4>
+          <p>Delivering prime real estate solutions with integrity and excellence across Nigeria.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-map-marker-alt"></i> 7 Alokpome Street, off Adetekunle</p>
+          <p><i class="fas fa-phone"></i> (+234) 814-258-9940</p>
+          <p><i class="fas fa-envelope"></i> info@hillbricksproperties.com</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="properties.html">Properties</a>
+          <a href="locations.html">Locations</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+          <p style="margin-top: 1rem;">Get latest listings & offers</p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2025 Hillbricks Properties. All rights reserved. | Luxury Real Estate Nigeria</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Property database
+    const propertiesDatabase = {
+      1: {
+        id: 1,
+        title: "Ultra-Modern 5-Bed Villa",
+        price: "₦350,000,000",
+        priceUSD: "$215,000",
+        location: "Victoria Island, Lagos",
+        city: "Lagos",
+        type: "Villa",
+        bedrooms: 5,
+        bathrooms: 6,
+        sqft: 450,
+        yearBuilt: 2022,
+        description: "Experience luxury living in this stunning 5-bedroom villa located in the heart of Victoria Island. This architectural masterpiece features high ceilings, premium finishes, and state-of-the-art smart home technology. The property boasts a private swimming pool, landscaped gardens, and 24/7 security. Perfect for discerning families seeking the ultimate in comfort and sophistication.",
+        features: ["Swimming Pool", "Smart Home System", "24/7 Security", "Solar Power", "Parking for 4 Cars", "Home Theater", "Gym", "Staff Quarters"],
+        mainImage: "https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Adaobi Okonkwo", phone: "+234 802 345 6789", email: "adaobi@hillbricks.com" }
+      },
+      2: {
+        id: 2,
+        title: "Contemporary 4-Bed Duplex",
+        price: "₦180,000,000",
+        priceUSD: "$110,000",
+        location: "Wuse II, Abuja",
+        city: "Abuja",
+        type: "Duplex",
+        bedrooms: 4,
+        bathrooms: 4.5,
+        sqft: 320,
+        yearBuilt: 2021,
+        description: "This elegant 4-bedroom duplex in Wuse II offers the perfect blend of modern design and functional living. Open floor plan with abundant natural light, high-end kitchen appliances, and spacious bedrooms with en-suite bathrooms. Located in a quiet, secure neighborhood close to schools, shopping centers, and diplomatic areas.",
+        features: ["Central AC", "Modern Kitchen", "Security System", "Water Treatment", "Generator", "Spacious Balcony", "Visitor Parking"],
+        mainImage: "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1571466/pexels-photo-1571466.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Chidi Eze", phone: "+234 803 456 7890", email: "chidi@hillbricks.com" }
+      },
+      3: {
+        id: 3,
+        title: "Executive 3-Bed Apartment",
+        price: "₦75,000,000",
+        priceUSD: "$46,000",
+        location: "Okpanam Road, Asaba",
+        city: "Asaba",
+        type: "Apartment",
+        bedrooms: 3,
+        bathrooms: 3,
+        sqft: 180,
+        yearBuilt: 2023,
+        description: "Brand new luxury apartment in the heart of Asaba. This contemporary 3-bedroom apartment features spacious living areas, modern finishes, and breathtaking views. Ideal for young professionals and families looking for quality living in a rapidly developing area with excellent investment potential.",
+        features: ["Fitted Kitchen", "Balcony", "Parking Space", "Security", "Water Supply", "Fiber Optic Ready"],
+        mainImage: "https://images.pexels.com/photos/1440698/pexels-photo-1440698.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/1440698/pexels-photo-1440698.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Ifeanyi Nwosu", phone: "+234 805 678 9012", email: "ifeanyi@hillbricks.com" }
+      },
+      4: {
+        id: 4,
+        title: "Commercial Mixed-Use Plaza",
+        price: "₦520,000,000",
+        priceUSD: "$320,000",
+        location: "Ikeja GRA, Lagos",
+        city: "Lagos",
+        type: "Commercial",
+        bedrooms: 0,
+        bathrooms: 8,
+        sqft: 1200,
+        yearBuilt: 2020,
+        description: "Prime commercial real estate in Ikeja GRA. This mixed-use plaza offers 5 retail spaces and 3 office suites across 3 floors. High foot traffic area, excellent visibility, and strong rental income potential. Perfect for investors seeking commercial assets with immediate returns.",
+        features: ["High Traffic Location", "Parking for 15 Cars", "Elevator", "Backup Generator", "CCTV", "Retail & Office Spaces"],
+        mainImage: "https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/2606897/pexels-photo-2606897.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Bola Adeyemi", phone: "+234 802 987 6543", email: "bola@hillbricks.com" }
+      },
+      5: {
+        id: 5,
+        title: "Luxury Penthouse",
+        price: "₦450,000,000",
+        priceUSD: "$277,000",
+        location: "Banana Island, Lagos",
+        city: "Lagos",
+        type: "Apartment",
+        bedrooms: 4,
+        bathrooms: 5,
+        sqft: 380,
+        yearBuilt: 2022,
+        description: "Spectacular penthouse with panoramic ocean views in the prestigious Banana Island. This residence features floor-to-ceiling windows, private elevator access, and exclusive rooftop terrace. Unparalleled luxury in one of Lagos' most sought-after addresses.",
+        features: ["Ocean View", "Private Elevator", "Rooftop Terrace", "Infinity Pool", "Smart Home", "Concierge Service"],
+        mainImage: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Adaobi Okonkwo", phone: "+234 802 345 6789", email: "adaobi@hillbricks.com" }
+      },
+      6: {
+        id: 6,
+        title: "Serene 6-Bed Mansion",
+        price: "₦620,000,000",
+        priceUSD: "$382,000",
+        location: "Maitama, Abuja",
+        city: "Abuja",
+        type: "Villa",
+        bedrooms: 6,
+        bathrooms: 7,
+        sqft: 650,
+        yearBuilt: 2021,
+        description: "Magnificent mansion in the heart of Maitama. This palatial residence offers expansive living spaces, a grand entrance, and meticulously landscaped grounds. Ideal for diplomatic families or those seeking ultimate privacy and luxury in Nigeria's capital.",
+        features: ["Grand Entrance", "Swimming Pool", "Tennis Court", "Staff Quarters", "Wine Cellar", "24/7 Security"],
+        mainImage: "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Chidi Eze", phone: "+234 803 456 7890", email: "chidi@hillbricks.com" }
+      },
+      7: {
+        id: 7,
+        title: "Modern 2-Bed Flat",
+        price: "₦28,000,000",
+        priceUSD: "$17,200",
+        location: "DLA, Asaba",
+        city: "Asaba",
+        type: "Apartment",
+        bedrooms: 2,
+        bathrooms: 2,
+        sqft: 95,
+        yearBuilt: 2023,
+        description: "Smart and affordable 2-bedroom flat in the growing DLA area. Perfect for first-time homebuyers or investors seeking rental income. Modern finishes, secure environment, and proximity to key amenities.",
+        features: ["Modern Finishes", "Security", "Water Supply", "Parking"],
+        mainImage: "https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Ifeanyi Nwosu", phone: "+234 805 678 9012", email: "ifeanyi@hillbricks.com" }
+      },
+      8: {
+        id: 8,
+        title: "Retail Space",
+        price: "₦95,000,000",
+        priceUSD: "$58,500",
+        location: "Ajah, Lagos",
+        city: "Lagos",
+        type: "Commercial",
+        bedrooms: 0,
+        bathrooms: 4,
+        sqft: 280,
+        yearBuilt: 2022,
+        description: "Prime retail space in the bustling Ajah corridor. High visibility location with strong foot traffic. Suitable for retail stores, restaurants, or showrooms. Excellent investment with immediate rental potential.",
+        features: ["High Visibility", "Customer Parking", "Storefront Glass", "Security"],
+        mainImage: "https://images.pexels.com/photos/2606897/pexels-photo-2606897.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/2606897/pexels-photo-2606897.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ],
+        agent: { name: "Bola Adeyemi", phone: "+234 802 987 6543", email: "bola@hillbricks.com" }
+      }
+    };
+
+    // Get property ID from URL
+    function getPropertyId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return parseInt(urlParams.get('id'));
+    }
+
+    // Render property details
+    function renderPropertyDetail() {
+      const propertyId = getPropertyId();
+      const property = propertiesDatabase[propertyId];
+      const container = document.getElementById('propertyContent');
+
+      if (!property) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 4rem;">
+            <i class="fas fa-home" style="font-size: 4rem; color: var(--gold); margin-bottom: 1rem; display: block;"></i>
+            <h2>Property Not Found</h2>
+            <p>Sorry, the property you're looking for doesn't exist or has been removed.</p>
+            <a href="properties.html" class="btn-primary" style="margin-top: 2rem; display: inline-block;">Browse All Properties →</a>
+          </div>
+        `;
+        document.getElementById('similarSection').style.display = 'none';
+        return;
+      }
+
+      // Build gallery thumbnails
+      let galleryThumbs = '';
+      property.gallery.forEach((img, index) => {
+        galleryThumbs += `<img src="${img}" alt="Gallery ${index + 1}" onclick="changeMainImage(this.src)">`;
+      });
+
+        // Build features list
+      let featuresHtml = '';
+      property.features.forEach(feature => {
+        featuresHtml += `<li><i class="fas fa-check-circle"></i> ${feature}</li>`;
+      });
+
+      const html = `
+        <div class="property-gallery">
+          <div class="gallery-main">
+            <img id="mainImage" src="${property.mainImage}" alt="${property.title}">
+          </div>
+          <div class="gallery-thumbnails">
+            ${galleryThumbs}
+          </div>
+        </div>
+        
+        <div class="property-info-grid">
+          <div class="property-details-section">
+            <h1>${property.title}</h1>
+            <div class="property-price-large">${property.price}</div>
+            <div class="property-location" style="font-size: 1rem;">
+              <i class="fas fa-map-marker-alt"></i> ${property.location}
+            </div>
+            
+            <div class="property-meta">
+              <div class="meta-item"><i class="fas fa-bed"></i><span>${property.bedrooms} Bedrooms</span></div>
+              <div class="meta-item"><i class="fas fa-bath"></i><span>${property.bathrooms} Bathrooms</span></div>
+              <div class="meta-item"><i class="fas fa-ruler-combined"></i><span>${property.sqft} sqm</span></div>
+              <div class="meta-item"><i class="fas fa-calendar-alt"></i><span>Built ${property.yearBuilt}</span></div>
+              <div class="meta-item"><i class="fas fa-tag"></i><span>${property.type}</span></div>
+            </div>
+            
+            <div class="property-description">
+              <h3>Description</h3>
+              <p>${property.description}</p>
+            </div>
+            
+            <div>
+              <h3>Key Features</h3>
+              <ul class="features-list">
+                ${featuresHtml}
+              </ul>
+            </div>
+          </div>
+          
+          <div class="enquiry-sidebar">
+            <h3>Request a Viewing</h3>
+            <form class="enquiry-form" id="enquiryForm">
+              <input type="text" placeholder="Your Full Name" required>
+              <input type="email" placeholder="Email Address" required>
+              <input type="tel" placeholder="Phone Number">
+              <select required>
+                <option value="">Select Preferred Time</option>
+                <option>Morning (9am - 12pm)</option>
+                <option>Afternoon (12pm - 4pm)</option>
+                <option>Evening (4pm - 7pm)</option>
+                <option>Weekend</option>
+              </select>
+              <textarea rows="3" placeholder="Additional questions or comments"></textarea>
+              <button type="submit" class="btn-primary" style="width: 100%;">Schedule Viewing →</button>
+            </form>
+            
+            <div class="agent-card">
+              <div class="agent-avatar">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div>
+                <strong>${property.agent.name}</strong><br>
+                <small><i class="fas fa-phone"></i> ${property.agent.phone}</small><br>
+                <small><i class="fas fa-envelope"></i> ${property.agent.email}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      
+      // Render similar properties
+      renderSimilarProperties(property);
+    }
+
+    // Change main gallery image
+    function changeMainImage(src) {
+      const mainImage = document.getElementById('mainImage');
+      if (mainImage) {
+        mainImage.src = src;
+      }
+    }
+
+    // Render similar properties (same city)
+    function renderSimilarProperties(currentProperty) {
+      const similar = Object.values(propertiesDatabase).filter(p => 
+        p.id !== currentProperty.id && p.city === currentProperty.city
+      ).slice(0, 3);
+      
+      const similarSection = document.getElementById('similarSection');
+      const similarGrid = document.getElementById('similarGrid');
+      
+      if (similar.length === 0) {
+        similarSection.style.display = 'none';
+        return;
+      }
+      
+      similarSection.style.display = 'block';
+      similarGrid.innerHTML = similar.map(p => `
+        <div class="property-card">
+          <img class="property-img" src="${p.mainImage}" alt="${p.title}">
+          <div class="property-info">
+            <h3>${p.title}</h3>
+            <div class="property-price">${p.price}</div>
+            <div class="property-location"><i class="fas fa-map-marker-alt"></i> ${p.location}</div>
+            <a href="property-detail.html?id=${p.id}" class="btn-sm">View Details</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Handle enquiry form submission
+    function setupFormListener() {
+      document.addEventListener('submit', function(e) {
+        if (e.target.id === 'enquiryForm') {
+          e.preventDefault();
+          alert('Thank you for your interest! A Hillbricks Properties agent will contact you shortly to schedule your viewing.');
+          e.target.reset();
+        }
+      });
+    }
+
+    // Initialize page
+    renderPropertyDetail();
+    setupFormListener();
+    
+    // Make changeMainImage available globally
+    window.changeMainImage = changeMainImage;
+  </script>
+</body>
+</html>

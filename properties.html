@@ -1,0 +1,119 @@
+<!-- properties.html - Properties Listing Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties | Hillbricks Properties</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo"><a href="index.html">Hillbricks<span> Properties</span></a></div>
+        <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><span class="contact-phone"><i class="fas fa-phone-alt"></i> (+234) 814-258-9940</span></li>
+          <li><a href="contact.html" class="btn-primary" style="padding: 8px 20px;">Enquire Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" style="background: linear-gradient(rgba(11, 43, 64, 0.85), rgba(7, 33, 46, 0.9)), url('https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;">
+      <div class="container">
+        <h1>Available Properties</h1>
+        <p>Discover your dream home or next investment opportunity</p>
+      </div>
+    </section>
+
+    <section class="properties-listing">
+      <div class="container">
+        <div class="filter-bar">
+          <select id="cityFilter">
+            <option value="all">All Cities</option>
+            <option value="Lagos">Lagos</option>
+            <option value="Abuja">Abuja</option>
+            <option value="Asaba">Asaba</option>
+          </select>
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="Villa">Villa</option>
+            <option value="Duplex">Duplex</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="Search by location or title...">
+        </div>
+        <div class="property-grid" id="propertyGrid">
+          <!-- Properties will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Hillbricks Properties</h4><p>Delivering prime real estate solutions with integrity and excellence across Nigeria.</p></div>
+        <div class="footer-col"><h4>Contact Info</h4><p><i class="fas fa-map-marker-alt"></i> 7 Alokpome Street, off Adetekunle</p><p><i class="fas fa-phone"></i> (+234) 814-258-9940</p><p><i class="fas fa-envelope"></i> info@hillbricksproperties.com</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="properties.html">Properties</a></div>
+        <div class="footer-col"><h4>Follow Us</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+      </div>
+      <div class="copyright"><p>© 2025 Hillbricks Properties. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const properties = [
+      { id: 1, title: "Ultra-Modern 5-Bed Villa", price: "₦350,000,000", location: "Victoria Island, Lagos", city: "Lagos", type: "Villa", image: "https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 2, title: "Contemporary 4-Bed Duplex", price: "₦180,000,000", location: "Wuse II, Abuja", city: "Abuja", type: "Duplex", image: "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 3, title: "Executive 3-Bed Apartment", price: "₦75,000,000", location: "Okpanam Road, Asaba", city: "Asaba", type: "Apartment", image: "https://images.pexels.com/photos/1440698/pexels-photo-1440698.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 4, title: "Commercial Mixed-Use Plaza", price: "₦520,000,000", location: "Ikeja GRA, Lagos", city: "Lagos", type: "Commercial", image: "https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 5, title: "Luxury Penthouse", price: "₦450,000,000", location: "Banana Island, Lagos", city: "Lagos", type: "Apartment", image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 6, title: "Serene 6-Bed Mansion", price: "₦620,000,000", location: "Maitama, Abuja", city: "Abuja", type: "Villa", image: "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 7, title: "Modern 2-Bed Flat", price: "₦28,000,000", location: "DLA, Asaba", city: "Asaba", type: "Apartment", image: "https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      { id: 8, title: "Retail Space", price: "₦95,000,000", location: "Ajah, Lagos", city: "Lagos", type: "Commercial", image: "https://images.pexels.com/photos/2606897/pexels-photo-2606897.jpeg?auto=compress&cs=tinysrgb&w=800" }
+    ];
+
+    function renderProperties() {
+      const city = document.getElementById('cityFilter').value;
+      const type = document.getElementById('typeFilter').value;
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = properties.filter(p => {
+        const matchCity = city === 'all' || p.city === city;
+        const matchType = type === 'all' || p.type === type;
+        const matchSearch = p.title.toLowerCase().includes(search) || p.location.toLowerCase().includes(search);
+        return matchCity && matchType && matchSearch;
+      });
+      const grid = document.getElementById('propertyGrid');
+      grid.innerHTML = filtered.map(p => `
+        <div class="property-card">
+          <img class="property-img" src="${p.image}" alt="${p.title}">
+          <div class="property-info">
+            <h3>${p.title}</h3>
+            <div class="property-price">${p.price}</div>
+            <div class="property-location"><i class="fas fa-map-marker-alt"></i> ${p.location}</div>
+            <a href="property-detail.html?id=${p.id}" class="btn-sm">View Details</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('cityFilter').addEventListener('change', renderProperties);
+    document.getElementById('typeFilter').addEventListener('change', renderProperties);
+    document.getElementById('searchInput').addEventListener('input', renderProperties);
+    renderProperties();
+  </script>
+</body>
+</html>
